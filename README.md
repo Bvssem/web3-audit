@@ -1,5 +1,8 @@
 # Web3 Audit Lab — Smart Contract Exploit & AI-Assisted Audit Harness
 
+[![Smart Contract Security CI](https://github.com/Bvssem/web3-audit/actions/workflows/security-ci.yml/badge.svg)](https://github.com/Bvssem/web3-audit/actions/workflows/security-ci.yml)
+
+
 Reproducible smart contract security lab: vulnerable contracts, Foundry exploit PoCs, Slither static analysis, and AI-assisted audit reports via a local OmniRoute gateway.
 
 ## Stack
@@ -26,3 +29,7 @@ python3 scripts/generate_index.py
 | VulnerableVault.sol | Reentrancy | test/VaultExploit.t.sol |
 | AccessControlFlaw.sol | Missing access control | test/AccessControl.t.sol |
 | DelegatecallProxy.sol | Arbitrary delegatecall | test/Delegatecall.t.sol |
+
+## Write-Up
+
+Full methodology and findings summary: [`docs/WRITEUP.md`](./docs/WRITEUP.md)
