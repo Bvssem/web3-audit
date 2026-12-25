@@ -1,0 +1,40 @@
+name: Smart Contract Security CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  foundry-and-slither:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Run Foundry exploit PoCs
+        run: forge test -vvvv
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Slither
+        run: pip install slither-analyzer
+
+      - name: Run Slither
+        run: |
+          mkdir -p reports
+          slither contracts/ --exclude-dependencies --json reports/slither.json || true
+          slither contracts/ --exclude-dependencies > reports/slither.txt || true
+
+      - name: Upload security artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports
+          path: reports/

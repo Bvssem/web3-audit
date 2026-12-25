@@ -1,0 +1,53 @@
+'forge clean' running (wd: /home/kali/web3-audit-lab)
+'forge config --json' running
+'forge build --build-info --deny never contracts' running (wd: /home/kali/web3-audit-lab)
+INFO:Detectors:
+Detector: controlled-delegatecall
+DelegatecallProxy.execute(address,bytes) (contracts/DelegatecallProxy.sol#19-22) uses delegatecall to a input-controlled function id
+	- (success,None) = target.delegatecall(data) (contracts/DelegatecallProxy.sol#20)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#controlled-delegatecall
+INFO:Detectors:
+Detector: reentrancy-eth
+Reentrancy in VulnerableVault.withdraw() (contracts/VulnerableVault.sol#15-24):
+	External calls:
+	- (success,None) = msg.sender.call{value: amount}() (contracts/VulnerableVault.sol#20)
+	State variables written after the call(s):
+	- balances[msg.sender] = 0 (contracts/VulnerableVault.sol#23)
+	VulnerableVault.balances (contracts/VulnerableVault.sol#8) can be used in cross function reentrancies:
+	- VulnerableVault.balances (contracts/VulnerableVault.sol#8)
+	- VulnerableVault.deposit() (contracts/VulnerableVault.sol#10-13)
+	- VulnerableVault.getBalance(address) (contracts/VulnerableVault.sol#26-28)
+	- VulnerableVault.withdraw() (contracts/VulnerableVault.sol#15-24)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+INFO:Detectors:
+Detector: missing-zero-check
+AccessControlFlaw.withdrawAll(address).to (contracts/AccessControlFlaw.sol#25) lacks a zero-check on :
+		- (success,None) = to.call{value: amount}() (contracts/AccessControlFlaw.sol#28)
+DelegatecallProxy.execute(address,bytes).target (contracts/DelegatecallProxy.sol#19) lacks a zero-check on :
+		- (success,None) = target.delegatecall(data) (contracts/DelegatecallProxy.sol#20)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/AccessControlFlaw.sol#2)
+	- ^0.8.20 (contracts/DelegatecallProxy.sol#2)
+	- ^0.8.20 (contracts/VulnerableVault.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in AccessControlFlaw.withdrawAll(address) (contracts/AccessControlFlaw.sol#25-30):
+	- (success,None) = to.call{value: amount}() (contracts/AccessControlFlaw.sol#28)
+Low level call in DelegatecallProxy.execute(address,bytes) (contracts/DelegatecallProxy.sol#19-22):
+	- (success,None) = target.delegatecall(data) (contracts/DelegatecallProxy.sol#20)
+Low level call in VulnerableVault.withdraw() (contracts/VulnerableVault.sol#15-24):
+	- (success,None) = msg.sender.call{value: amount}() (contracts/VulnerableVault.sol#20)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: immutable-states
+DelegatecallProxy.owner (contracts/DelegatecallProxy.sol#7) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Slither:contracts/ analyzed (3 contracts with 102 detectors), 9 result(s) found
